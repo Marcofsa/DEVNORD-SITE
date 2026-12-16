@@ -1,5 +1,7 @@
 # Dev Nord
 
+[Acessar o site da Dev Nord](https://marcofsa.github.io/DEVNORD-SITE/)
+
 Site da consultoria Dev Nord, desenvolvido com React, TypeScript, Vite e Node.js.
 
 ## Requisitos
