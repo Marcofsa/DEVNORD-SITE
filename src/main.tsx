@@ -41,19 +41,19 @@ function Hero() {
 const services: { title: string; color: string; icon: ReactNode; description: string; items: string[] }[] = [
   {
     title: 'Desenvolvimento Full Stack', color: 'blue',
-    icon: <path d="m11 8-8 8 8 8m10-16 8 8-8 8m-3-19-4 22"/>,
+    icon: <path d="m11 8-8 8 8 8m10-16 8 8-8 8m-3-19-4 22" />,
     description: 'Aplicações web sob medida, com interfaces responsivas, APIs e bancos de dados.',
     items: ['Portais e sistemas internos', 'APIs REST e serviços backend', 'Interfaces com Angular ou React']
   },
   {
     title: 'Microsoft Dynamics 365', color: 'orange',
-    icon: <path d="m16 3 12 7v13l-12 7-12-7V10zM4 10l12 7 12-7M16 17v13"/>,
+    icon: <path d="m16 3 12 7v13l-12 7-12-7V10zM4 10l12 7 12-7M16 17v13" />,
     description: 'Personalização de soluções de CRM e conexão com processos de gestão empresarial.',
     items: ['Customizações no Dynamics 365 CRM', 'Integração com Business Central', 'Automação com Power Platform']
   },
   {
     title: 'Integrações e automações', color: 'teal',
-    icon: <><rect x="3" y="11" width="9" height="10" rx="2"/><rect x="20" y="11" width="9" height="10" rx="2"/><path d="M12 16h8M8 11V6h16v5M8 21v5h16v-5"/></>,
+    icon: <><rect x="3" y="11" width="9" height="10" rx="2" /><rect x="20" y="11" width="9" height="10" rx="2" /><path d="M12 16h8M8 11V6h16v5M8 21v5h16v-5" /></>,
     description: 'Conexão de aplicações e dados para reduzir tarefas manuais e manter informações sincronizadas.',
     items: ['Integração entre sistemas e APIs', 'Mensageria e serviços distribuídos', 'Automação de fluxos de dados']
   }
