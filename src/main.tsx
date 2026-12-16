@@ -8,7 +8,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <header className="site-header">
     <div className="nav-wrap">
-      <a className="brand" href="#inicio" aria-label="Dev Nord, início"><img src="/logo.png" alt="Dev Nord" /></a>
+      <a className="brand" href="#inicio" aria-label="Dev Nord, início"><img src={import.meta.env.BASE_URL + "logo.png"} alt="Dev Nord" /></a>
       <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
       <nav id="navigation" className={menuOpen ? 'open' : ''} aria-label="Navegação principal" onClick={() => setMenuOpen(false)}>
         <a href="#servicos">Serviços</a>
@@ -32,7 +32,7 @@ function Hero() {
           <a className="button secondary" href="#servicos">Explorar serviços <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div className="hero-art"><img src="/architecture.svg" alt="Ilustração de camadas de aplicações conectadas por fluxos de dados" /></div>
+      <div className="hero-art"><img src={import.meta.env.BASE_URL + "architecture.svg"} alt="Ilustração de camadas de aplicações conectadas por fluxos de dados" /></div>
     </div>
     <div className="hero-foot"><span>DEV NORD</span><span>DESENVOLVIMENTO · CRM · INTEGRAÇÕES</span></div>
   </section>;
