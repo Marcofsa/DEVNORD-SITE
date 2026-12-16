@@ -128,7 +128,7 @@ function Contact() {
 
 function App() {
   return <><Header /><main><Hero /><Services /><Technologies /><Approach /><Contact /></main>
-    <footer><div className="container footer-inner"><a href="#inicio">Dev Nord</a><span>Consultoria de Software</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
+    <footer><div className="container footer-inner"><a href="#inicio">Dev Nord</a><span>© {new Date().getFullYear()} Dev Nord. Todos os direitos reservados.</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
   </>;
 }
 
