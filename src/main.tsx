@@ -12,6 +12,7 @@ import {
 import './styles.css';
 import './icons.css';
 import './motion.css';
+import { Products } from './Products';
 
 const contactEmail = 'devnord.consultoria@gmail.com';
 
@@ -29,6 +30,7 @@ function Header() {
       <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <DismissRegular aria-hidden="true" /> : <NavigationRegular aria-hidden="true" />} Menu</button>
       <nav id="navigation" className={menuOpen ? 'open' : ''} aria-label="Navegação principal" onClick={() => setMenuOpen(false)}>
         <a href="#servicos">Serviços</a>
+        <a href="#produtos">Produtos</a>
         <a href="#tecnologias">Tecnologias</a>
         <a href="#abordagem">Como trabalho</a>
         <a className="nav-contact" href="#contato">Fale comigo <ArrowUpRightRegular aria-hidden="true" /></a>
@@ -147,7 +149,9 @@ function Approach() {
   </div></section>;
 }
 
-function Contact() {
+const medCoreInterest = 'MedCore — Demonstração';
+
+function Contact({ interest, onInterest }: { interest: string; onInterest: (value: string) => void }) {
   const [status, setStatus] = useState('');
   function prepareEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -172,7 +176,8 @@ function Contact() {
       <label htmlFor="name">Seu nome</label><input id="name" name="name" autoComplete="name" required placeholder="Como posso chamar você?" />
       <label htmlFor="phone">Telefone de contato</label>
       <input id="phone" name="phone" type="tel" autoComplete="tel" required placeholder="(11) 99999-9999" />
-      <label htmlFor="service">Área de interesse</label><select id="service" name="service">
+      <label htmlFor="service">Área de interesse</label><select id="service" name="service" value={interest} onChange={event => onInterest(event.target.value)}>
+        <option>{medCoreInterest}</option>
         <option>Desenvolvimento Full Stack</option><option>Microsoft Dynamics 365</option><option>Integrações e automações</option><option>Outro projeto</option>
       </select>
       <label htmlFor="message">Sobre o projeto</label><textarea id="message" name="message" rows={3} required placeholder="Descreva brevemente sua necessidade" />
@@ -183,6 +188,7 @@ function Contact() {
 }
 
 function App() {
+  const [interest, setInterest] = useState('Desenvolvimento Full Stack');
   const main = useRef<HTMLElement>(null);
   usePageMotion(main);
   return <><Header /><main ref={main}>
@@ -190,7 +196,10 @@ function App() {
       <div className="intro-mark" />
       <div className="intro-track"><div /></div>
     </div>
-    <Hero /><Services /><Technologies /><Approach /><Contact />
+    <Hero /><Services />
+    <Products onDemo={() => setInterest(medCoreInterest)} />
+    <Technologies /><Approach />
+    <Contact interest={interest} onInterest={setInterest} />
   </main>
     <footer><div className="container footer-inner">
       <Brand />
